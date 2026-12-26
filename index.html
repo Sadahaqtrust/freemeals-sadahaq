@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SadaHaq FreeMeals: sponsor or claim free meals inspired by Maa Annapurna, temple prasadam and Gurudwara langar seva across India.">
   <title>SadaHaq FreeMeals | माँ अन्नपूर्णा एवं लंगर सेवा</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪔</text></svg>">
   <style>
@@ -1189,6 +1190,137 @@
       text-decoration: underline;
     }
 
+
+    /* ===== UX polish, Annapurna gallery, Big Kitchens ===== */
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    @media (max-width: 768px) { html { scroll-padding-top: 160px; } }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, video:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--saffron-sacred);
+      outline-offset: 2px;
+    }
+    img { max-width: 100%; }
+
+    .nav-container { flex-wrap: wrap; }
+    .site-nav { display: flex; gap: 0.35rem; align-items: center; flex-wrap: wrap; }
+    .site-nav a {
+      color: var(--brown-deep);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: var(--radius-full);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .site-nav a:hover { background: var(--gold-light); }
+
+    /* Annapurna Darshan gallery */
+    .darshan-section {
+      margin-bottom: 2rem;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 2px solid var(--border-gold);
+      box-shadow: var(--shadow-md);
+      background:
+        linear-gradient(rgba(34, 18, 10, 0.88), rgba(34, 18, 10, 0.92)),
+        url('/images/langar/maa_annapurna_temple.png') center / cover no-repeat;
+      color: #FFF8E7;
+      padding: 1.75rem;
+    }
+    .darshan-head { margin-bottom: 1.25rem; }
+    .darshan-head h2 { font-size: 1.5rem; font-weight: 900; color: var(--gold-light); }
+    .darshan-shloka { margin-top: 0.4rem; font-size: 0.95rem; color: #FFF8E7; }
+    .darshan-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1rem;
+    }
+    .darshan-grid figure {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--gold-dark);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .darshan-grid figure.featured { grid-row: span 2; }
+    .darshan-grid img { width: 100%; height: 100%; min-height: 0; flex: 1; object-fit: cover; display: block; }
+    .darshan-grid figure:not(.featured) img { aspect-ratio: 4 / 3; height: auto; }
+    .darshan-grid figcaption { padding: 0.65rem 0.85rem; font-size: 0.85rem; color: #FFF8E7; line-height: 1.4; }
+    .darshan-video-wrap { margin-top: 1rem; }
+    .darshan-video-wrap video { width: 100%; max-width: 360px; max-height: 480px; border-radius: var(--radius-md); background: #000; display: block; }
+
+    /* Big Kitchens of India */
+    .big-kitchens-section {
+      margin-bottom: 2rem;
+      background: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .big-kitchens-section h2 { font-size: 1.4rem; font-weight: 900; color: var(--brown-deep); }
+    .kitchens-sub { color: var(--brown-medium); font-size: 0.9rem; margin: 0.3rem 0 1.25rem; }
+    .kitchens-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.1rem;
+    }
+    .kitchen-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .kitchen-card:hover, .kitchen-card:focus-within {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold-primary);
+    }
+    .kitchen-media { height: 150px; background: linear-gradient(135deg, var(--gold-light), var(--saffron-sacred)); display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+    .kitchen-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .kitchen-body { padding: 0.95rem 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
+    .kitchen-body h3 { font-size: 1.05rem; font-weight: 800; color: var(--brown-deep); }
+    .kitchen-loc { font-size: 0.8rem; font-weight: 700; color: var(--brown-medium); }
+    .kitchen-desc { font-size: 0.88rem; color: var(--brown-medium); flex: 1; }
+    .kitchen-link {
+      align-self: flex-start;
+      margin-top: 0.5rem;
+      color: #7A3E00;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-decoration: underline;
+      padding: 0.3rem 0;
+    }
+    .kitchen-link:hover { color: var(--brown-deep); }
+
+    .footer-links a { padding: 0.15rem 0.25rem; }
+
+    @media (max-width: 1024px) {
+      .darshan-grid { grid-template-columns: 1fr 1fr; }
+      .darshan-grid figure.featured { grid-column: 1 / -1; grid-row: auto; }
+      .darshan-grid figure.featured img { aspect-ratio: 16 / 9; height: auto; }
+    }
+    @media (max-width: 768px) {
+      .site-nav { width: 100%; order: 3; overflow-x: auto; flex-wrap: nowrap; }
+      .site-nav a { white-space: nowrap; }
+      .darshan-section, .big-kitchens-section { padding: 1rem; }
+    }
+    @media (max-width: 480px) {
+      .darshan-grid { grid-template-columns: 1fr; }
+      .kitchens-grid { grid-template-columns: 1fr; }
+      .brand-text h1 { font-size: 1.15rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .marquee-track { animation: none !important; }
+      .marquee-container { overflow-x: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+
     /* Responsive */
     @media (max-width: 768px) {
       .main-tabs-nav {
@@ -1227,6 +1359,10 @@
           <p id="brand-sub">Maa Annapurna & Sacred Langar Seva Platform | Haryana</p>
         </div>
       </a>
+      <nav class="site-nav" aria-label="Page sections">
+        <a href="#darshan" data-i18n="navDarshan">Annapurna Darshan</a>
+        <a href="#big-kitchens" data-i18n="navKitchens">Big Kitchens of India</a>
+      </nav>
       <div class="nav-actions">
         <!-- Single Contextual Switch Button (Default Hindi UI / English toggle) -->
         <button id="lang-toggle-btn" class="lang-btn" onclick="toggleLanguage()">
@@ -1279,7 +1415,7 @@
           <!-- Card 1: Golden Temple Langar -->
           <div class="langar-card" onclick="openReelModal(1)">
             <div class="langar-card-img-wrap">
-              <img class="langar-card-img" src="/images/langar/golden_temple_langar.png" alt="Golden Temple Langar">
+              <img class="langar-card-img" src="/images/langar/golden_temple_langar.png" alt="Devotees seated in pangat for langar at the Golden Temple, Amritsar">
               <span class="langar-badge">Guru Ka Langar &bull; Amritsar</span>
             </div>
             <div class="langar-card-body">
@@ -1292,7 +1428,7 @@
           <!-- Card 2: Jagannath Puri Mahaprasad -->
           <div class="langar-card" onclick="openReelModal(4)">
             <div class="langar-card-img-wrap">
-              <img class="langar-card-img" src="/images/langar/jagannath_puri_mahaprasad.png" alt="Jagannath Puri Mahaprasad">
+              <img class="langar-card-img" src="/images/langar/jagannath_puri_mahaprasad.png" alt="Mahaprasad being prepared and served at Jagannath Temple, Puri">
               <span class="langar-badge">Rosaghara Seva &bull; Puri</span>
             </div>
             <div class="langar-card-body">
@@ -1305,7 +1441,7 @@
           <!-- Card 3: Maa Annapurna Sanctum Kashi -->
           <div class="langar-card" onclick="openReelModal(3)">
             <div class="langar-card-img-wrap">
-              <img class="langar-card-img" src="/images/langar/maa_annapurna_temple.png" alt="Maa Annapurna Varanasi">
+              <img class="langar-card-img" src="/images/langar/maa_annapurna_temple.png" alt="Idol of Maa Annapurna with offerings at her temple in Varanasi">
               <span class="langar-badge">Goddess of Food &bull; Kashi</span>
             </div>
             <div class="langar-card-body">
@@ -1318,7 +1454,7 @@
           <!-- Card 4: Tirupati Balaji Annaprasadam -->
           <div class="langar-card" onclick="openReelModal(5)">
             <div class="langar-card-img-wrap">
-              <img class="langar-card-img" src="/images/langar/tirupati_annaprasadam.png" alt="Tirupati Balaji Annaprasadam">
+              <img class="langar-card-img" src="/images/langar/tirupati_annaprasadam.png" alt="Annaprasadam meal served to pilgrims at Tirumala Tirupati">
               <span class="langar-badge">Annadanam &bull; Tirumala</span>
             </div>
             <div class="langar-card-body">
@@ -1331,7 +1467,7 @@
           <!-- Card 5: Gurudwara Kitchen Seva -->
           <div class="langar-card" onclick="openReelModal(2)">
             <div class="langar-card-img-wrap">
-              <img class="langar-card-img" src="/images/langar/gurudwara_kitchen_seva.png" alt="Gurudwara Deg Seva">
+              <img class="langar-card-img" src="/images/langar/gurudwara_kitchen_seva.png" alt="Volunteers cooking in a large deg at a Gurudwara kitchen">
               <span class="langar-badge">Tawa & Deg Seva &bull; Haryana</span>
             </div>
             <div class="langar-card-body">
@@ -1345,7 +1481,7 @@
           <!-- Card 1 Clone -->
           <div class="langar-card" onclick="openReelModal(1)">
             <div class="langar-card-img-wrap">
-              <img class="langar-card-img" src="/images/langar/golden_temple_langar.png" alt="Golden Temple Langar">
+              <img class="langar-card-img" src="/images/langar/golden_temple_langar.png" alt="Devotees seated in pangat for langar at the Golden Temple, Amritsar">
               <span class="langar-badge">Guru Ka Langar &bull; Amritsar</span>
             </div>
             <div class="langar-card-body">
@@ -1358,7 +1494,7 @@
           <!-- Card 2 Clone -->
           <div class="langar-card" onclick="openReelModal(4)">
             <div class="langar-card-img-wrap">
-              <img class="langar-card-img" src="/images/langar/jagannath_puri_mahaprasad.png" alt="Jagannath Puri Mahaprasad">
+              <img class="langar-card-img" src="/images/langar/jagannath_puri_mahaprasad.png" alt="Mahaprasad being prepared and served at Jagannath Temple, Puri">
               <span class="langar-badge">Rosaghara Seva &bull; Puri</span>
             </div>
             <div class="langar-card-body">
@@ -1371,7 +1507,7 @@
           <!-- Card 3 Clone -->
           <div class="langar-card" onclick="openReelModal(3)">
             <div class="langar-card-img-wrap">
-              <img class="langar-card-img" src="/images/langar/maa_annapurna_temple.png" alt="Maa Annapurna Varanasi">
+              <img class="langar-card-img" src="/images/langar/maa_annapurna_temple.png" alt="Idol of Maa Annapurna with offerings at her temple in Varanasi">
               <span class="langar-badge">Goddess of Food &bull; Kashi</span>
             </div>
             <div class="langar-card-body">
@@ -1384,7 +1520,7 @@
           <!-- Card 4 Clone -->
           <div class="langar-card" onclick="openReelModal(5)">
             <div class="langar-card-img-wrap">
-              <img class="langar-card-img" src="/images/langar/tirupati_annaprasadam.png" alt="Tirupati Balaji Annaprasadam">
+              <img class="langar-card-img" src="/images/langar/tirupati_annaprasadam.png" alt="Annaprasadam meal served to pilgrims at Tirumala Tirupati">
               <span class="langar-badge">Annadanam &bull; Tirumala</span>
             </div>
             <div class="langar-card-body">
@@ -1397,7 +1533,7 @@
           <!-- Card 5 Clone -->
           <div class="langar-card" onclick="openReelModal(2)">
             <div class="langar-card-img-wrap">
-              <img class="langar-card-img" src="/images/langar/gurudwara_kitchen_seva.png" alt="Gurudwara Deg Seva">
+              <img class="langar-card-img" src="/images/langar/gurudwara_kitchen_seva.png" alt="Volunteers cooking in a large deg at a Gurudwara kitchen">
               <span class="langar-badge">Tawa & Deg Seva &bull; Haryana</span>
             </div>
             <div class="langar-card-body">
@@ -1408,6 +1544,121 @@
           </div>
 
         </div>
+      </div>
+    </section>
+
+
+    <!-- ==================================================== -->
+    <!-- MAA ANNAPURNA DARSHAN GALLERY (local images only)    -->
+    <!-- ==================================================== -->
+    <section class="darshan-section" id="darshan" aria-labelledby="darshan-title">
+      <div class="darshan-head">
+        <h2 id="darshan-title">🌾 <span data-i18n="darshanTitle">Maa Annapurna Darshan</span></h2>
+        <p class="darshan-shloka" data-i18n="darshanShloka">अन्नपूर्णे सदा पूर्णे शङ्करप्राणवल्लभे । ज्ञानवैराग्यसिद्ध्यर्थं भिक्षां देहि च पार्वति ॥</p>
+      </div>
+      <div class="darshan-grid">
+        <figure class="featured">
+          <img src="/images/langar/maa_annapurna_temple.png" alt="Golden idol of Maa Annapurna holding a ladle and bowl of grain in a carved stone temple hall, with diyas and marigold garlands" width="1376" height="768" loading="lazy">
+          <figcaption data-i18n="darshanCap1">Maa Annapurna, the giver of nourishment, in her temple sanctum.</figcaption>
+        </figure>
+        <figure>
+          <img src="/thumbnails/thumb_maa_annapurna.jpg" alt="Close portrait of Maa Annapurna in a gold silk saree with flower garlands, holding a golden ladle" width="1080" height="1920" loading="lazy" style="object-position: 50% 30%;">
+          <figcaption data-i18n="darshanCap2">Annapurna Devi adorned with garlands and gold.</figcaption>
+        </figure>
+        <figure>
+          <img src="/images/langar/maa_annapurna_temple.png" alt="Detail of the temple image above: brass plates of rice, sweets and offerings with lit diyas placed before Maa Annapurna" width="1376" height="768" loading="lazy" style="object-position: 50% 95%;">
+          <figcaption data-i18n="darshanCap3">Detail: bhog offered in brass thalis, shared as prasad.</figcaption>
+        </figure>
+      </div>
+      <div class="darshan-video-wrap">
+        <video controls preload="none" playsinline poster="/thumbnails/thumb_maa_annapurna.jpg" aria-label="Maa Annapurna seva reel">
+          <source src="/videos/reel_maa_annapurna.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <!-- ==================================================== -->
+    <!-- BIG KITCHENS OF INDIA                                -->
+    <!-- NOTE: External URLs are root domains written from general knowledge (UNVERIFIED).
+         TODO before release: open each link once and confirm it is the intended organization's site.
+         They could not be live-verified because the build sandbox has no external network. -->
+    <!-- ==================================================== -->
+    <section class="big-kitchens-section" id="big-kitchens" aria-labelledby="kitchens-title">
+      <h2 id="kitchens-title">🍛 <span data-i18n="kitchensTitle">Big Kitchens of India</span></h2>
+      <p class="kitchens-sub" data-i18n="kitchensSub">Well-known temple and community kitchens that carry forward the tradition of Anna Daan. Links open external websites in a new tab.</p>
+      <div class="kitchens-grid">
+        <article class="kitchen-card">
+          <div class="kitchen-media"><span aria-hidden="true">🍲</span></div>
+          <div class="kitchen-body">
+            <h3>Akshaya Patra Foundation</h3>
+            <div class="kitchen-loc">Bengaluru, Karnataka</div>
+            <p class="kitchen-desc" data-i18n="kAkshaya">A non-profit that runs school mid-day meal programmes through large centralized kitchens.</p>
+            <a class="kitchen-link" href="https://www.akshayapatra.org" target="_blank" rel="noopener noreferrer" aria-label="Visit Akshaya Patra Foundation website (opens in a new tab)"><span data-i18n="visitSite">Visit website</span> ↗</a>
+          </div>
+        </article>
+        <article class="kitchen-card">
+          <div class="kitchen-media"><span aria-hidden="true">🥘</span></div>
+          <div class="kitchen-body">
+            <h3>ISKCON Food Relief Foundation</h3>
+            <div class="kitchen-loc">India</div>
+            <p class="kitchen-desc" data-i18n="kIskcon">A food relief effort linked to ISKCON that distributes meals to people in need.</p>
+            <a class="kitchen-link" href="https://iskconfoodrelief.com" target="_blank" rel="noopener noreferrer" aria-label="Visit ISKCON Food Relief Foundation website (opens in a new tab)"><span data-i18n="visitSite">Visit website</span> ↗</a>
+          </div>
+        </article>
+        <article class="kitchen-card">
+          <div class="kitchen-media"><img src="/images/langar/golden_temple_langar.png" alt="Illustration of langar community kitchen seva (not a photo of the Golden Temple kitchen)" width="1376" height="768" loading="lazy"></div>
+          <div class="kitchen-body">
+            <h3>Golden Temple (Harmandir Sahib) Langar</h3>
+            <div class="kitchen-loc">Amritsar, Punjab</div>
+            <p class="kitchen-desc" data-i18n="kGolden">The community kitchen of Sri Harmandir Sahib serves free vegetarian langar to all visitors.</p>
+            <a class="kitchen-link" href="https://www.goldentempleamritsar.org" target="_blank" rel="noopener noreferrer" aria-label="Visit Golden Temple (Harmandir Sahib) Langar website (opens in a new tab)"><span data-i18n="visitSite">Visit website</span> ↗</a>
+          </div>
+        </article>
+        <article class="kitchen-card">
+          <div class="kitchen-media"><span aria-hidden="true">🛕</span></div>
+          <div class="kitchen-body">
+            <h3>Shirdi Sai Baba Sansthan</h3>
+            <div class="kitchen-loc">Shirdi, Maharashtra</div>
+            <p class="kitchen-desc" data-i18n="kShirdi">The temple trust runs a free prasadalaya that serves meals to devotees.</p>
+            <a class="kitchen-link" href="https://sai.org.in" target="_blank" rel="noopener noreferrer" aria-label="Visit Shirdi Sai Baba Sansthan website (opens in a new tab)"><span data-i18n="visitSite">Visit website</span> ↗</a>
+          </div>
+        </article>
+        <article class="kitchen-card">
+          <div class="kitchen-media"><img src="/images/langar/tirupati_annaprasadam.png" alt="Illustration of annadanam community kitchen seva (not a photo of the Tirumala kitchen)" width="1376" height="768" loading="lazy"></div>
+          <div class="kitchen-body">
+            <h3>Tirumala Tirupati Devasthanams Annadanam</h3>
+            <div class="kitchen-loc">Tirumala, Andhra Pradesh</div>
+            <p class="kitchen-desc" data-i18n="kTirupati">The TTD Annaprasadam scheme offers free meals to pilgrims at Tirumala.</p>
+            <a class="kitchen-link" href="https://www.tirumala.org" target="_blank" rel="noopener noreferrer" aria-label="Visit Tirumala Tirupati Devasthanams Annadanam website (opens in a new tab)"><span data-i18n="visitSite">Visit website</span> ↗</a>
+          </div>
+        </article>
+        <article class="kitchen-card">
+          <div class="kitchen-media"><img src="/images/langar/jagannath_puri_mahaprasad.png" alt="Illustration of mahaprasad community kitchen seva (not a photo of the Puri kitchen)" width="1376" height="768" loading="lazy"></div>
+          <div class="kitchen-body">
+            <h3>Shri Jagannath Temple Mahaprasad</h3>
+            <div class="kitchen-loc">Puri, Odisha</div>
+            <p class="kitchen-desc" data-i18n="kPuri">The Ananda Bazaar and temple kitchens of Puri prepare the Mahaprasad offered to the deity and devotees.</p>
+            <a class="kitchen-link" href="https://www.jagannath.nic.in" target="_blank" rel="noopener noreferrer" aria-label="Visit Shri Jagannath Temple Mahaprasad website (opens in a new tab)"><span data-i18n="visitSite">Visit website</span> ↗</a>
+          </div>
+        </article>
+        <article class="kitchen-card">
+          <div class="kitchen-media"><span aria-hidden="true">🙏</span></div>
+          <div class="kitchen-body">
+            <h3>Shri Siddhivinayak Temple</h3>
+            <div class="kitchen-loc">Mumbai, Maharashtra</div>
+            <p class="kitchen-desc" data-i18n="kSiddhi">The temple trust in Prabhadevi, Mumbai. See the website for its prasad and charitable work.</p>
+            <a class="kitchen-link" href="https://www.siddhivinayak.org" target="_blank" rel="noopener noreferrer" aria-label="Visit Shri Siddhivinayak Temple website (opens in a new tab)"><span data-i18n="visitSite">Visit website</span> ↗</a>
+          </div>
+        </article>
+        <article class="kitchen-card">
+          <div class="kitchen-media"><span aria-hidden="true">🏔️</span></div>
+          <div class="kitchen-body">
+            <h3>Shri Mata Vaishno Devi Shrine Board</h3>
+            <div class="kitchen-loc">Katra, Jammu & Kashmir</div>
+            <p class="kitchen-desc" data-i18n="kVaishno">The Shrine Board manages pilgrim services, including bhojanalayas along the yatra route.</p>
+            <a class="kitchen-link" href="https://www.maavaishnodevi.org" target="_blank" rel="noopener noreferrer" aria-label="Visit Shri Mata Vaishno Devi Shrine Board website (opens in a new tab)"><span data-i18n="visitSite">Visit website</span> ↗</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1767,10 +2018,12 @@
         <strong>SadaHaq FreeMeals Mission</strong> &bull; Maa Annapurna & Gurudwara Langar Seva Project, Haryana
       </div>
       <div class="footer-links">
-        <a href="http://127.0.0.1:8125/docs" target="_blank">API Docs</a>
+        <a href="#darshan" data-i18n="navDarshan">Annapurna Darshan</a>
+        <a href="#big-kitchens" data-i18n="navKitchens">Big Kitchens of India</a>
+        <a href="http://127.0.0.1:8125/docs" target="_blank" rel="noopener noreferrer">API Docs</a>
         <a href="javascript:void(0)" onclick="switchTab('donate')">Donate</a>
         <a href="javascript:void(0)" onclick="switchTab('request')">Request Meal</a>
-        <a href="https://sadahaq.org" target="_blank">SadaHaq Platform</a>
+        <a href="https://sadahaq.org" target="_blank" rel="noopener noreferrer">SadaHaq Platform</a>
       </div>
     </div>
   </footer>
@@ -1817,7 +2070,25 @@
         btnDonate: "Complete Donation & Add to Available FreeMeals Table",
         reqStep1: "Available Free Meals Ledger (Real-Time from PostgreSQL)",
         reqDesc: "Live inventory of meals sponsored by donors in the available_freemeals table. Choose a kitchen hub to claim your meal voucher.",
-        claimBtn: "Issue Free Meal Voucher & QR Code"
+        claimBtn: "Issue Free Meal Voucher & QR Code",
+        navDarshan: "Annapurna Darshan",
+        navKitchens: "Big Kitchens of India",
+        darshanTitle: "Maa Annapurna Darshan",
+        darshanShloka: "अन्नपूर्णे सदा पूर्णे शङ्करप्राणवल्लभे । ज्ञानवैराग्यसिद्ध्यर्थं भिक्षां देहि च पार्वति ॥",
+        darshanCap1: "Maa Annapurna, the giver of nourishment, in her temple sanctum.",
+        darshanCap2: "Annapurna Devi adorned with garlands and gold.",
+        darshanCap3: "Detail: bhog offered in brass thalis, shared as prasad.",
+        kitchensTitle: "Big Kitchens of India",
+        kitchensSub: "Well-known temple and community kitchens that carry forward the tradition of Anna Daan. Links open external websites in a new tab.",
+        visitSite: "Visit website",
+        kAkshaya: "A non-profit that runs school mid-day meal programmes through large centralized kitchens.",
+        kIskcon: "A food relief effort linked to ISKCON that distributes meals to people in need.",
+        kGolden: "The community kitchen of Sri Harmandir Sahib serves free vegetarian langar to all visitors.",
+        kShirdi: "The temple trust runs a free prasadalaya that serves meals to devotees.",
+        kTirupati: "The TTD Annaprasadam scheme offers free meals to pilgrims at Tirumala.",
+        kPuri: "The Ananda Bazaar and temple kitchens of Puri prepare the Mahaprasad offered to the deity and devotees.",
+        kSiddhi: "The temple trust in Prabhadevi, Mumbai. See the website for its prasad and charitable work.",
+        kVaishno: "The Shrine Board manages pilgrim services, including bhojanalayas along the yatra route."
       },
       hin: {
         brandTitle: "साद्दाहक अन्नपूर्णा लंगर सेवा",
@@ -1845,7 +2116,25 @@
         btnDonate: "दान पूर्ण करें एवं उपलब्ध थाली तालिका में जोड़ें",
         reqStep1: "उपलब्ध निःशुल्क भोजन सूची (पोस्टग्रेएसक्यूएल डेटाबेस से)",
         reqDesc: "उपलब्ध थाली तालिका में दानदाताओं द्वारा प्रायोजित थालियों की जीवंत सूची। भोजन कूपन प्राप्त करने के लिए केंद्र चुनें।",
-        claimBtn: "निःशुल्क भोजन कूपन और क्यूआर कोड प्राप्त करें"
+        claimBtn: "निःशुल्क भोजन कूपन और क्यूआर कोड प्राप्त करें",
+        navDarshan: "अन्नपूर्णा दर्शन",
+        navKitchens: "भारत की विशाल रसोइयाँ",
+        darshanTitle: "माँ अन्नपूर्णा दर्शन",
+        darshanShloka: "अन्नपूर्णे सदा पूर्णे शङ्करप्राणवल्लभे । ज्ञानवैराग्यसिद्ध्यर्थं भिक्षां देहि च पार्वति ॥",
+        darshanCap1: "अन्न की दात्री माँ अन्नपूर्णा अपने मंदिर के गर्भगृह में।",
+        darshanCap2: "फूलमालाओं और स्वर्ण आभूषणों से सुसज्जित अन्नपूर्णा देवी।",
+        darshanCap3: "विवरण: पीतल की थालियों में अर्पित भोग, जो प्रसाद रूप में बाँटा जाता है।",
+        kitchensTitle: "भारत की विशाल रसोइयाँ",
+        kitchensSub: "प्रसिद्ध मंदिर और सामुदायिक रसोइयाँ जो अन्न दान की परंपरा को आगे बढ़ा रही हैं। लिंक बाहरी वेबसाइट को नए टैब में खोलते हैं।",
+        visitSite: "वेबसाइट देखें",
+        kAkshaya: "एक गैर-लाभकारी संस्था जो बड़ी केंद्रीकृत रसोइयों से स्कूलों में मध्याह्न भोजन उपलब्ध कराती है।",
+        kIskcon: "इस्कॉन से जुड़ा खाद्य राहत प्रयास, जो ज़रूरतमंदों को भोजन वितरित करता है।",
+        kGolden: "श्री हरमंदिर साहिब की सामुदायिक रसोई सभी आगंतुकों को निःशुल्क शाकाहारी लंगर परोसती है।",
+        kShirdi: "मंदिर ट्रस्ट का निःशुल्क प्रसादालय भक्तों को भोजन परोसता है।",
+        kTirupati: "टीटीडी की अन्नप्रसादम योजना तिरुमला में तीर्थयात्रियों को निःशुल्क भोजन देती है।",
+        kPuri: "पुरी के मंदिर की रसोई में देवता और भक्तों के लिए महाप्रसाद तैयार होता है।",
+        kSiddhi: "मुंबई के प्रभादेवी का मंदिर ट्रस्ट। प्रसाद और दान-सेवा कार्यों के लिए वेबसाइट देखें।",
+        kVaishno: "श्राइन बोर्ड यात्रियों की सेवाओं का संचालन करता है, जिनमें यात्रा मार्ग पर भोजनालय भी शामिल हैं।"
       }
     };
 
@@ -1881,6 +2170,11 @@
       document.getElementById('req-step1-title').textContent = t.reqStep1;
       document.getElementById('req-ledger-desc').textContent = t.reqDesc;
       document.getElementById('btn-claim-text').textContent = t.claimBtn;
+      // New sections: any element tagged data-i18n gets its text swapped
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const val = t[el.getAttribute('data-i18n')];
+        if (val) el.textContent = val;
+      });
     }
 
     function toggleLanguage() {
